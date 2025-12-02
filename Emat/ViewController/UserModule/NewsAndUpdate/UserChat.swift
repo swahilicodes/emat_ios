@@ -173,6 +173,7 @@ class UserChat: UIViewController, UITableViewDataSource, UITableViewDelegate, UI
             self.hideProgressBar()
         })
     }
+    
     func wsSendMessage()  {
         showProgressBar()
         
@@ -186,7 +187,7 @@ class UserChat: UIViewController, UITableViewDataSource, UITableViewDelegate, UI
         paramDict["reason_name"]  =  strReason as AnyObject
         paramDict["reason_id"]  =  strReasonID as AnyObject
         print(paramDict)
-        //http://techimmense.com/PROJECT/EMAT/webservice/insert_chat?chat_message=hi&timezone=Asia/Kolkata&receiver_id=29&sender_id=52
+
         CommunicationManeger.callPostApi(apiUrl: Router.insert_chat.url(), parameters: paramDict, Method: .get, parentViewController: self, successBlock: { (responseData, message) in
             DispatchQueue.main.async {
                 let swiftyJsonVar = JSON(responseData)

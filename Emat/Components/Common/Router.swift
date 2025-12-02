@@ -12,9 +12,12 @@ let strType = USER_DEFAULT.value(forKey: USER_TYPE) as! String
 
 enum Router: String {
     
-    static let BASE_SERVICE_URL = "http://techimmense.com/PROJECT/EMAT/webservice/"
-    static let BASE_IMAGE_URL = "http://techimmense.com/PROJECT/EMAT/webservice/"
+    static let BASE_SERVICE_URL = "http://ematapps.com/EMAT/webservice/"
+    static let BASE_IMAGE_URL = "http://ematapps.com/EMAT/webservice/"
     
+    //    static let BASE_SERVICE_URL = "http://techimmense.com/PROJECT/EMAT/webservice/"
+    //    static let BASE_IMAGE_URL = "http://techimmense.com/PROJECT/EMAT/webservice/"
+
     case logIn
     case signUp
     case category_list

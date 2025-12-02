@@ -13,9 +13,9 @@ import Firebase
 import FirebaseMessaging
 
 @UIApplicationMain
-class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate {
+class AppDelegate: UIResponder, UIApplicationDelegate, MessagingDelegate {
     
-    var window: UIWindow? 
+    var window: UIWindow?
     var CURRENT_LAT = ""
     var CURRENT_LON = ""
     var isValidLocation:Bool = true
@@ -30,7 +30,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate {
     var strUrl:String! = ""
     var strSpeciliat:String! = ""
     var strDetail:String! = ""
-
+    
     var isFromCat:Bool! = false
     
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
@@ -50,9 +50,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate {
         Messaging.messaging().isAutoInitEnabled = true
         UIApplication.shared.applicationIconBadgeNumber = 0
         UNUserNotificationCenter.current().delegate = self
-
+        
         self.configureNotification()
-
+        
         //Covid
         return true
     }
@@ -81,7 +81,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate {
     }
     
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
-     
+        
         let deviceTokenString = deviceToken.reduce("", {$0 + String(format: "%02X", $1)})
         // k.iosRegisterId = deviceTokenString
         Messaging.messaging().apnsToken = deviceToken
@@ -103,62 +103,62 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate {
         }
         completionHandler(UIBackgroundFetchResult.newData)
     }
-
-//    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
-//        let deviceTokenString = deviceToken.reduce("", {$0 + String(format: "%02X", $1)})
-//        IOS_REGISTER_ID = deviceTokenString
-//        USER_DEFAULT.set(IOS_REGISTER_ID, forKey: IOS_TOKEN)
-//        print(deviceTokenString)
-//    }
-//
-//    func application(application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: NSError) {
-//        print(error)
-//    }
-//
-//    // MARK:-  Received Remote Notification
-//    func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable : Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
-//
-//        print(userInfo)
-//
-//        let state = application.applicationState
-//        let visibleVC = UIApplication.topViewController()!
-//
-//        var key:String! = ""
-//
-//        if let booking_stas = (userInfo["aps"] as! NSDictionary)["booking_status"] as? String {
-//            key = booking_stas
-//        } else {
-//            if let key7 = (userInfo["aps"] as! NSDictionary)["key"] as? String {
-//                key = key7
-//
-//            }
-//            if let key7D = (userInfo["aps"] as! NSDictionary)["title"] as? String {
-//                key = key7D
-//                strDetail = key7D
-//            }
-//
-//        }
-//
-//        if key == "You have a new message" {
-//            if visibleVC is UserChat {
-//                NotificationCenter.default.post(name: NSNotification.Name("NewMessage"), object: "On Ride", userInfo: nil)
-//            } else {
-//                    DispatchQueue.main.async {
-//                        self.OpenNewme(dict: (userInfo["aps"] as! NSDictionary), application: application)
-//                    }
-//            }
-//        } else {
-//            redirectToAcceptRequest(strKEy: key)
-//        }
-//        completionHandler(UIBackgroundFetchResult.newData)
-//    }
-//
+    
+    //    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+    //        let deviceTokenString = deviceToken.reduce("", {$0 + String(format: "%02X", $1)})
+    //        IOS_REGISTER_ID = deviceTokenString
+    //        USER_DEFAULT.set(IOS_REGISTER_ID, forKey: IOS_TOKEN)
+    //        print(deviceTokenString)
+    //    }
+    //
+    //    func application(application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: NSError) {
+    //        print(error)
+    //    }
+    //
+    //    // MARK:-  Received Remote Notification
+    //    func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable : Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
+    //
+    //        print(userInfo)
+    //
+    //        let state = application.applicationState
+    //        let visibleVC = UIApplication.topViewController()!
+    //
+    //        var key:String! = ""
+    //
+    //        if let booking_stas = (userInfo["aps"] as! NSDictionary)["booking_status"] as? String {
+    //            key = booking_stas
+    //        } else {
+    //            if let key7 = (userInfo["aps"] as! NSDictionary)["key"] as? String {
+    //                key = key7
+    //
+    //            }
+    //            if let key7D = (userInfo["aps"] as! NSDictionary)["title"] as? String {
+    //                key = key7D
+    //                strDetail = key7D
+    //            }
+    //
+    //        }
+    //
+    //        if key == "You have a new message" {
+    //            if visibleVC is UserChat {
+    //                NotificationCenter.default.post(name: NSNotification.Name("NewMessage"), object: "On Ride", userInfo: nil)
+    //            } else {
+    //                    DispatchQueue.main.async {
+    //                        self.OpenNewme(dict: (userInfo["aps"] as! NSDictionary), application: application)
+    //                    }
+    //            }
+    //        } else {
+    //            redirectToAcceptRequest(strKEy: key)
+    //        }
+    //        completionHandler(UIBackgroundFetchResult.newData)
+    //    }
+    //
     func redirectToAcceptRequest(strKEy:String) {
         
         if UIApplication.topViewController() != nil {
-
+            
             let vc = UIApplication.topViewController()!
-
+            
             Utility.showAlertWithAction(withTitle: APP_NAME, message: strKEy, delegate: nil, parentViewController: vc) { (res) in
                 DispatchQueue.main.async { [self] in
                     let vs = kStoryboardMain.instantiateViewController(withIdentifier: "NotificationDetailVC") as! NotificationDetailVC
@@ -168,7 +168,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate {
                 }
             }
         }
-        
     }
     
     func OpenNewme(dict:NSDictionary,application:UIApplication) {
@@ -176,12 +175,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate,MessagingDelegate {
         let visibleVC = UIApplication.topViewController()
         let alertController = UIAlertController(title: APPNAME, message: "You have a New Chat Message", preferredStyle: .alert)
         let yesAction: UIAlertAction = UIAlertAction(title: "Show", style: .default) { action -> Void in
-                let objVC = kStoryboardMain.instantiateViewController(withIdentifier: "UserChat") as! UserChat
-                objVC.receiverId = dict["user_id"] as! String
-                objVC.userName = "\(dict["first_name"] as! String) \(dict["last_name"] as! String)"
-                objVC.strReason = ""
-                objVC.strReasonID = ""
-                visibleVC?.navigationController?.pushViewController(objVC, animated: true)
+            let objVC = kStoryboardMain.instantiateViewController(withIdentifier: "UserChat") as! UserChat
+            objVC.receiverId = dict["user_id"] as! String
+            objVC.userName = "\(dict["first_name"] as! String) \(dict["last_name"] as! String)"
+            objVC.strReason = ""
+            objVC.strReasonID = ""
+            visibleVC?.navigationController?.pushViewController(objVC, animated: true)
         }
         let noAction: UIAlertAction = UIAlertAction(title: "Cancel", style: .cancel) { action -> Void in
             print("Ok")
@@ -317,7 +316,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
         
         //Messaging.messaging().appDidReceiveMessage(userInfo)
         print("plx \(userInfo)")
-
+        
         if let info = userInfo as? Dictionary<String, AnyObject> {
             let alert1 = info["aps"]!["alert"] as! Dictionary<String, AnyObject>
             let title = alert1["title"] as! String
@@ -339,7 +338,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
         }
         completionHandler()
     }
-
+    
     //MARK:GoViewCotroller
     
     func hanleNotification(info:Dictionary<String,AnyObject>,strStatus:String,strFrom:String) {
@@ -354,8 +353,8 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
                     let vc = UIApplication.topViewController()!
                     Utility.showAlertWithAction(withTitle: APP_NAME, message: "You have a new message", delegate: nil, parentViewController: vc) { (res) in
                         Switcher.updateRootVC()
+                    }
                 }
-              }
             }
         } else if strStatus == "You have a new message" && strFrom == "Front" {
             if visibleVC is UserChat {
@@ -366,25 +365,25 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
                     let vc = UIApplication.topViewController()!
                     Utility.showAlertWithAction(withTitle: APP_NAME, message: "You have a new message", delegate: nil, parentViewController: vc) { (res) in
                         Switcher.updateRootVC()
+                    }
                 }
-              }
             }
         }  else {
             let alert1 = info["aps"]!["alert"] as! Dictionary<String, AnyObject>
             let title = alert1["title"] as! String
             let message = alert1["message"] as! String
-
+            
             redirectToAcceptRequest(strKEy: title, strKEyDe: message)
         }
-//        else if strStatus == "Request Accept" || strStatus == "Request Reject" {
-//              let objVC = Mainboard.instantiateViewController(withIdentifier: "MyOrderVC") as! MyOrderVC
-//              visibleVC?.navigationController?.pushViewController(objVC, animated: true)
-//        } else if strStatus == "New bid"  {
-//            let objVC = kStoryboardMain.instantiateViewController(withIdentifier: "ViewOfferVC") as! ViewOfferVC
-//            objVC.strPrID = (info["product_id"] as? String)!.replacingOccurrences(of: " ", with: "")
-//            objVC.strName = ((info["product_name"] as? String)!)
-//            visibleVC?.navigationController?.pushViewController(objVC, animated: true)
-//        }
+        //        else if strStatus == "Request Accept" || strStatus == "Request Reject" {
+        //              let objVC = Mainboard.instantiateViewController(withIdentifier: "MyOrderVC") as! MyOrderVC
+        //              visibleVC?.navigationController?.pushViewController(objVC, animated: true)
+        //        } else if strStatus == "New bid"  {
+        //            let objVC = kStoryboardMain.instantiateViewController(withIdentifier: "ViewOfferVC") as! ViewOfferVC
+        //            objVC.strPrID = (info["product_id"] as? String)!.replacingOccurrences(of: " ", with: "")
+        //            objVC.strName = ((info["product_name"] as? String)!)
+        //            visibleVC?.navigationController?.pushViewController(objVC, animated: true)
+        //        }
         
     }
     
@@ -398,9 +397,9 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
     func redirectToAcceptRequest(strKEy:String,strKEyDe:String) {
         
         if UIApplication.topViewController() != nil {
-
+            
             let vc = UIApplication.topViewController()!
-
+            
             Utility.showAlertWithAction(withTitle: APP_NAME, message: strKEy, delegate: nil, parentViewController: vc) { (res) in
                 DispatchQueue.main.async { [self] in
                     let vs = kStoryboardMain.instantiateViewController(withIdentifier: "NotificationDetailVC") as! NotificationDetailVC
@@ -410,6 +409,5 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
                 }
             }
         }
-        
     }
 }
